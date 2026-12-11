@@ -65,6 +65,25 @@ YlabNanopore        % 启动图形界面
 4. 运行事件检测；在 **Event Visualization** 标签页查看波形、幅度分布、驻留时间分布及散点图。
 5. 保存结果；输出目录生成 Excel、MAT 与图片文件。
 
+### 算法模块索引
+
+源码为单个 App Designer 类文件 [`src/YlabNanopore.m`](src/YlabNanopore.m)。按数据流梳理如下；表中函数为各模块入口，完整方法列表见源文件中的 `%%` 分节注释。
+
+| 阶段 | 作用 | 主要函数 | 输入 → 输出 |
+| --- | --- | --- | --- |
+| 参数管理 | 初始化默认值、从界面读取参数并校验 | `initializeDefaultParamsno_2`、`updateParamsFromControlsno_2`、`validateParamsno_2` | UI 控件 → `app.EventParams` |
+| 数据导入 | 扫描目录、读取 ABF/CSV/XLSX、识别单位与电压 | `loadMultiFormatFilesno_2`、`loadCurrentFileno_2`、`parseUnitsFromFile`、`extractVoltageFromFilenameno_2` | 文件路径 → `EventCurrentRawData`、`EventCurrentTime`、`EventCurrentFS` |
+| 预处理与基线 | 低通滤波、三种基线估计 | `preprocessCurrentDatano_2`、`applyLowpassFilterno_2`、`calculateBaselineno_2`、`baselineGaussSmoothno_2`、`baselineDynamicMedianno_2` | 原始电流 → 滤波电流 + 基线 |
+| 事件检测 | 自适应阈值序列、峰值和幅度、事件边界定位；手动/线性/高斯/窗口四种模式 | `performEventDetectionno_2`、`detectEventsWithAdaptiveThresholdSequenceno_2`、`calculatePeakAndAmplitudeno_2`、`findEventBoundariesno_2`、`manualDetectionno_2`、`linearDetectionno_2`、`gaussianDetectionno_2`、`windowDetectionno_2` | 电流 + 基线 + 参数 → `events` 结构体 |
+| 可视化 | 原始数据、检测效果、波形分页、散点/直方图、边际直方图 | `updateOriginalDataDisplayno_2`、`updateEventDetectionDisplayno_2`、`generateMultiFileWaveformImageno_2`、`generateSummaryPlotno_2`、`plotMarginalHistogramno_2` | `events` → 图像 |
+| 结果与导出 | Excel 数据表、MAT（含逐事件波形）、检测汇总图 | `saveEventDataToExcelno_2`、`saveTargetFormatEventMATno_2`、`generateDetectionSummaryImageWithProgressno_2` | `events` → `.xlsx` / `.mat` / `.png` |
+| 批量处理 | 单文件与多文件流程编排 | `processSingleFileno_2`、`processAllSelectedFilesno_2` | 文件列表 → 汇总结果 |
+| 界面交互 | 阈值拖拽、区域锁定、直方图分箱调整等回调 | `mouseClickno_2`、`updateSliderThresholdno_2`、`lockRegionsno_2`、`Adjustthebin2ButtonPushed`、`checkall2ValueChanged` | 用户操作 → 参数/显示更新 |
+
+**建议阅读顺序**：`classdef` 属性区 → `initializeDefaultParamsno_2` → `loadCurrentFileno_2` → `performEventDetectionno_2` → `saveEventDataToExcelno_2`。
+
+> 函数名中的 `no_2` 是历史后缀，当前版本保留原样，避免破坏 App Designer 回调绑定；后续版本拟统一移除。
+
 ### 输入数据格式
 
 - **CSV / XLS / XLSX**：第 1 列为时间，第 2 列为电流。表头中的 `Time_s` / `Time_ms`、`Current_nA` / `Current_pA` 等用于单位识别（无法识别时默认秒与 nA）。采样率由时间列差分估计；表格文件不含电压信息，电压记为 0。
