@@ -25,6 +25,11 @@ ylab-nanopore-analysis/
 │   └── YlabNanopore.m        # 主程序：MATLAB App Designer 类
 ├── examples/
 │   └── README.md             # 最小 CSV 示例与数据格式说明
+├── third_party/
+│   └── abfload/              # 随仓库附带的 ABF 读取器（BSD-2-Clause）
+│       ├── abfload.m
+│       ├── LICENSE
+│       └── README.md
 ├── test/
 │   ├── Test01.abf            # ABF 测试文件（4 个，各 15,005,632 字节）
 │   ├── Test02.abf
@@ -40,7 +45,7 @@ ylab-nanopore-analysis/
 
 - MATLAB：开发/验证环境为 R2024b；代码使用 `uistyle`、`readmatrix` 等较新接口，建议使用 R2020b 或更高版本。
 - 工具箱：`butter`、`filtfilt` 来自 Signal Processing Toolbox。
-- ABF 读取：需自行安装 MATLAB File Exchange 上的 `abfload`，并将其所在目录加入 MATLAB 路径。CSV/XLS/XLSX 路径不需要该函数。
+- ABF 读取：`abfload` 已随仓库附带（`third_party/abfload/`），无需另行下载；按下方命令加入 MATLAB 路径即可。CSV/XLS/XLSX 路径不需要该函数。
 - 除 `test/` 下 4 个 ABF 测试文件外，不随仓库发布任何实验数据。
 
 ### 安装与启动
@@ -54,6 +59,7 @@ MATLAB 命令行：
 
 ```matlab
 addpath(genpath('src'))
+addpath(genpath('third_party/abfload'))  % ABF 读取依赖
 YlabNanopore        % 启动图形界面
 ```
 
@@ -99,7 +105,7 @@ YlabNanopore        % 启动图形界面
 
 ### 许可与致谢
 
-MIT License。代码用于学术参考，使用前请自行确认实验数据、署名与所在单位发布规定。问题与建议请通过 GitHub Issues 提出。
+本仓库主体采用 MIT License；`third_party/abfload/` 下随仓库附带的 ABF 读取器为例外，采用 BSD 2-Clause 许可（见 `third_party/abfload/LICENSE`；原作者 Harald Hentschke、Forrest Collman，贡献者 Ulrich Egert、Michael Rabenstein）。代码用于学术参考，使用前请自行确认实验数据、署名与所在单位发布规定。问题与建议请通过 GitHub Issues 提出。
 
 ## English
 
@@ -124,6 +130,11 @@ ylab-nanopore-analysis/
 │   └── YlabNanopore.m        # Main application: MATLAB App Designer class
 ├── examples/
 │   └── README.md             # Minimal CSV example and data-format notes
+├── third_party/
+│   └── abfload/              # Bundled ABF reader (BSD-2-Clause)
+│       ├── abfload.m
+│       ├── LICENSE
+│       └── README.md
 ├── test/
 │   ├── Test01.abf            # ABF test files (4 files, 15,005,632 bytes each)
 │   ├── Test02.abf
@@ -139,7 +150,7 @@ ylab-nanopore-analysis/
 
 - MATLAB: developed and validated on R2024b. The code uses newer APIs such as `uistyle` and `readmatrix`; R2020b or later is recommended.
 - Toolbox: `butter` and `filtfilt` require the Signal Processing Toolbox.
-- ABF support: install `abfload` from MATLAB File Exchange and add its directory to the MATLAB path. The CSV/XLS/XLSX path does not require it.
+- ABF support: `abfload` is bundled under `third_party/abfload/`; no separate download is needed. Add it to the MATLAB path as shown below. The CSV/XLS/XLSX path does not require it.
 - Apart from the four ABF files in `test/`, no experimental data are distributed with this repository.
 
 ### Installation and launch
@@ -153,6 +164,7 @@ In the MATLAB command window:
 
 ```matlab
 addpath(genpath('src'))
+addpath(genpath('third_party/abfload'))  % ABF reader dependency
 YlabNanopore        % launch the graphical interface
 ```
 
@@ -198,4 +210,4 @@ See [`examples/README.md`](examples/README.md) for a minimal two-column CSV exam
 
 ### License and acknowledgements
 
-MIT License. The code is provided for academic reference. Before reuse, confirm the publication rights and authorship requirements for any experimental data and for your institution. Please report issues and suggestions through GitHub Issues.
+The repository is MIT licensed except for the vendored ABF reader in `third_party/abfload/`, which is distributed under the BSD 2-Clause license (see `third_party/abfload/LICENSE`; original authors Harald Hentschke and Forrest Collman, with contributions by Ulrich Egert and Michael Rabenstein). The code is provided for academic reference. Before reuse, confirm the publication rights and authorship requirements for any experimental data and for your institution. Please report issues and suggestions through GitHub Issues.

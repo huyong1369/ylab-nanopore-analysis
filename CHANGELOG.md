@@ -4,13 +4,14 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [0.2.0] - 2026-12-11
 
-### Changed
-
-- Renamed the app class and source file from `YlanNanopore` to `YlabNanopore`; updated documentation accordingly.
-
 ### Added
 
 - Four ABF files under `test/` for workflow validation, with SHA-256 checksums in `test/README.md`.
+- Bundled `abfload` under `third_party/abfload/` (BSD 2-Clause, unmodified upstream copy) so ABF files can be read without a separate download; README now documents the added path and third-party license.
+
+### Changed
+
+- Renamed the app class and source file from `YlanNanopore` to `YlabNanopore`; updated documentation accordingly.
 
 ## [0.1.0] - 2026-12-11
 
