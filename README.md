@@ -44,7 +44,9 @@ ylab-nanopore-analysis/
 ### 环境要求
 
 - MATLAB：开发/验证环境为 R2024b；代码使用 `uistyle`、`readmatrix` 等较新接口，建议使用 R2020b 或更高版本。
-- 工具箱：`butter`、`filtfilt` 来自 Signal Processing Toolbox。
+- 工具箱：
+  - Signal Processing Toolbox：`butter`、`filtfilt`（低通滤波）
+  - Statistics and Machine Learning Toolbox：`fitdist`、`pdf`、`quantile`（正态分布拟合与直方图分布曲线、四分位数统计）。缺少该工具箱时，分布拟合相关图形和统计表中的 Q25/Q75 会报错。
 - ABF 读取：`abfload` 已随仓库附带（`third_party/abfload/`），无需另行下载；按下方命令加入 MATLAB 路径即可。CSV/XLS/XLSX 路径不需要该函数。
 - 除 `test/` 下 4 个 ABF 测试文件外，不随仓库发布任何实验数据。
 
@@ -149,7 +151,9 @@ ylab-nanopore-analysis/
 ### Requirements
 
 - MATLAB: developed and validated on R2024b. The code uses newer APIs such as `uistyle` and `readmatrix`; R2020b or later is recommended.
-- Toolbox: `butter` and `filtfilt` require the Signal Processing Toolbox.
+- Toolboxes:
+  - Signal Processing Toolbox: `butter`, `filtfilt` (low-pass filtering).
+  - Statistics and Machine Learning Toolbox: `fitdist`, `pdf`, `quantile` (normal fits, histogram distribution curves, quartiles). Without it, distribution-fit figures and the Q25/Q75 entries in the statistics table will fail.
 - ABF support: `abfload` is bundled under `third_party/abfload/`; no separate download is needed. Add it to the MATLAB path as shown below. The CSV/XLS/XLSX path does not require it.
 - Apart from the four ABF files in `test/`, no experimental data are distributed with this repository.
 
