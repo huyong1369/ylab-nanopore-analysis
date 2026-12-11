@@ -103,13 +103,99 @@ MIT License。代码用于学术参考，使用前请自行确认实验数据、
 
 ## English
 
-`ylab-nanopore-analysis` contains a MATLAB App Designer application (`YlabNanopore`) for nanopore current-signal processing: multi-format import, low-pass filtering, baseline correction, event detection, statistics, and figure/table export.
+### Overview
 
-Requirements: MATLAB R2024b (R2020b+ recommended), Signal Processing Toolbox, and `abfload` from MATLAB File Exchange for ABF files. Four ABF files under `test/` are provided for workflow validation only; do not cite them as research data.
+`ylab-nanopore-analysis` publishes `YlabNanopore`, a MATLAB App Designer application for nanopore current-signal processing. It provides a graphical workflow for data import, low-pass filtering, baseline correction, event detection, statistics, and result export. The repository is intended for reproducible research and teaching. Four ABF files under `test/` are included for workflow validation only; do not cite them as research data.
+
+Key features:
+
+- Import: `.abf`, `.xls`, `.xlsx`, `.csv`
+- Preprocessing: 4th-order Butterworth low-pass filter with zero-phase `filtfilt`
+- Baseline methods: `linear_fit`, `gaussian_smooth`, `dynamic_median`
+- Detection modes: manual (interactive regions and thresholds), linear baseline, Gaussian baseline, and fixed-threshold window; adaptive threshold sequences, event-boundary search, and merging of adjacent events are supported
+- Statistics: event amplitude, dwell time, voltage-grouped statistics, and signal-to-noise ratio (SNR)
+- Export: paged event waveforms, detection summary figures, scatter plots, histograms, Excel tables, and MAT files containing per-event waveforms
+
+### Repository layout
+
+```text
+ylab-nanopore-analysis/
+├── src/
+│   └── YlabNanopore.m        # Main application: MATLAB App Designer class
+├── examples/
+│   └── README.md             # Minimal CSV example and data-format notes
+├── test/
+│   ├── Test01.abf            # ABF test files (4 files, 15,005,632 bytes each)
+│   ├── Test02.abf
+│   ├── Test03.abf
+│   ├── Test04.abf
+│   └── README.md             # File list, sizes, and SHA-256 checksums
+├── CONTRIBUTING.md           # Contribution guide
+├── CHANGELOG.md              # Release history
+└── LICENSE                   # MIT license
+```
+
+### Requirements
+
+- MATLAB: developed and validated on R2024b. The code uses newer APIs such as `uistyle` and `readmatrix`; R2020b or later is recommended.
+- Toolbox: `butter` and `filtfilt` require the Signal Processing Toolbox.
+- ABF support: install `abfload` from MATLAB File Exchange and add its directory to the MATLAB path. The CSV/XLS/XLSX path does not require it.
+- Apart from the four ABF files in `test/`, no experimental data are distributed with this repository.
+
+### Installation and launch
+
+```bash
+git clone https://github.com/huyong1369/ylab-nanopore-analysis.git
+cd ylab-nanopore-analysis
+```
+
+In the MATLAB command window:
 
 ```matlab
 addpath(genpath('src'))
-YlabNanopore
+YlabNanopore        % launch the graphical interface
 ```
 
-See `examples/README.md` for a minimal two-column CSV example. Licensed under MIT.
+### Typical workflow
+
+1. Click **Select folder** to choose a data directory. The app scans for `*.abf`, `*.xls`, `*.xlsx`, and `*.csv`.
+2. Select the files to process and set the low-pass cutoff, baseline method, threshold multiplier, detection mode, and other parameters.
+3. Click **Confirm parameters**, then use **Effect Preview** to inspect filtering and thresholding.
+4. Run event detection. The **Event Visualization** tab shows waveforms, amplitude distributions, dwell-time distributions, and scatter plots.
+5. Save results. Excel tables, MAT files, and figures are written to the output directory.
+
+### Algorithm module index
+
+The source is a single App Designer class file, [`src/YlabNanopore.m`](src/YlabNanopore.m). The table below groups its methods by data flow; only representative entry points are listed. The complete method list is available in the `%%` section comments of the source file.
+
+| Stage | Purpose | Key functions | Input → output |
+| --- | --- | --- | --- |
+| Parameter management | Initialize defaults, read controls, validate parameters | `initializeDefaultParamsno_2`, `updateParamsFromControlsno_2`, `validateParamsno_2` | UI controls → `app.EventParams` |
+| Data import | Scan folders, read ABF/CSV/XLSX, detect units and voltage | `loadMultiFormatFilesno_2`, `loadCurrentFileno_2`, `parseUnitsFromFile`, `extractVoltageFromFilenameno_2` | File paths → `EventCurrentRawData`, `EventCurrentTime`, `EventCurrentFS` |
+| Preprocessing and baseline | Low-pass filtering and three baseline estimators | `preprocessCurrentDatano_2`, `applyLowpassFilterno_2`, `calculateBaselineno_2`, `baselineGaussSmoothno_2`, `baselineDynamicMedianno_2` | Raw current → filtered current + baseline |
+| Event detection | Adaptive threshold sequences, peak/amplitude calculation, event-boundary search; manual, linear, Gaussian, and window modes | `performEventDetectionno_2`, `detectEventsWithAdaptiveThresholdSequenceno_2`, `calculatePeakAndAmplitudeno_2`, `findEventBoundariesno_2`, `manualDetectionno_2`, `linearDetectionno_2`, `gaussianDetectionno_2`, `windowDetectionno_2` | Current + baseline + parameters → `events` struct |
+| Visualization | Raw data, detection preview, paged waveforms, scatter/histogram plots, marginal histograms | `updateOriginalDataDisplayno_2`, `updateEventDetectionDisplayno_2`, `generateMultiFileWaveformImageno_2`, `generateSummaryPlotno_2`, `plotMarginalHistogramno_2` | `events` → figures |
+| Results and export | Excel table, MAT file with per-event waveforms, detection summary figure | `saveEventDataToExcelno_2`, `saveTargetFormatEventMATno_2`, `generateDetectionSummaryImageWithProgressno_2` | `events` → `.xlsx` / `.mat` / `.png` |
+| Batch processing | Orchestration for single-file and multi-file runs | `processSingleFileno_2`, `processAllSelectedFilesno_2` | File list → aggregated results |
+| UI interaction | Threshold dragging, region locking, histogram bin adjustment, and other callbacks | `mouseClickno_2`, `updateSliderThresholdno_2`, `lockRegionsno_2`, `Adjustthebin2ButtonPushed`, `checkall2ValueChanged` | User actions → parameter/display updates |
+
+**Suggested reading order**: `classdef` properties → `initializeDefaultParamsno_2` → `loadCurrentFileno_2` → `performEventDetectionno_2` → `saveEventDataToExcelno_2`.
+
+> The `no_2` suffix is a historical artifact. It is retained in this release to avoid breaking App Designer callback bindings and is planned for removal in a future version.
+
+### Input data formats
+
+- **CSV / XLS / XLSX**: column 1 is time, column 2 is current. Units are inferred from headers such as `Time_s` / `Time_ms` and `Current_nA` / `Current_pA`; seconds and nA are used when inference fails. The sampling rate is estimated from the time differences. Tabular inputs carry no voltage information, so `Voltage_mV` is set to 0.
+- **ABF**: read via `abfload`. Channel 1 is treated as current; if a second channel is present it is treated as voltage. Without a voltage channel, the app tries to extract voltage from numbers in the filename.
+
+### Output files
+
+- `<folder>_events_data.xlsx`: three sheets — `Event_Data` (`Event_ID`, `Amplitude_nA`, `Dwell_Time_ms`, `Voltage_mV`), `Statistics`, and `Voltage_Statistics`.
+- `<folder>_events.mat`: `event_data.info`, `event_data.events`, and `event_data.waveforms`, saved with `-v7.3`.
+- PNG figures: paged event waveforms, detection summaries, scatter plots, and histograms.
+
+See [`examples/README.md`](examples/README.md) for a minimal two-column CSV example and [`test/README.md`](test/README.md) for the ABF test files.
+
+### License and acknowledgements
+
+MIT License. The code is provided for academic reference. Before reuse, confirm the publication rights and authorship requirements for any experimental data and for your institution. Please report issues and suggestions through GitHub Issues.
