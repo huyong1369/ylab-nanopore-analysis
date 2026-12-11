@@ -6,7 +6,7 @@
 
 ### 项目简介
 
-`ylab-nanopore-analysis` 发布纳米孔电流信号处理的 MATLAB 程序 `YlanNanopore`。该程序基于 MATLAB App Designer，提供图形化界面完成数据导入、滤波、基线校正、事件检测、统计分析和结果导出。面向科研可重复性与教学参考，不包含任何实验原始数据。
+`ylab-nanopore-analysis` 发布纳米孔电流信号处理的 MATLAB 程序 `YlabNanopore`。该程序基于 MATLAB App Designer，提供图形化界面完成数据导入、滤波、基线校正、事件检测、统计分析和结果导出。面向科研可重复性与教学参考；`test/` 目录附带 4 个 ABF 文件，仅用于流程验证，请勿作为论文原始数据引用。
 
 主要功能：
 
@@ -22,9 +22,15 @@
 ```text
 ylab-nanopore-analysis/
 ├── src/
-│   └── YlanNanopore.m        # 主程序：MATLAB App Designer 类
+│   └── YlabNanopore.m        # 主程序：MATLAB App Designer 类
 ├── examples/
-│   └── README.md             # 最小可运行示例与数据格式说明
+│   └── README.md             # 最小 CSV 示例与数据格式说明
+├── test/
+│   ├── Test01.abf            # ABF 测试文件（4 个，各 15,005,632 字节）
+│   ├── Test02.abf
+│   ├── Test03.abf
+│   ├── Test04.abf
+│   └── README.md             # 文件清单、大小与 SHA-256
 ├── CONTRIBUTING.md           # 贡献指南
 ├── CHANGELOG.md              # 版本记录
 └── LICENSE                   # MIT 许可证
@@ -48,7 +54,7 @@ MATLAB 命令行：
 
 ```matlab
 addpath(genpath('src'))
-YlanNanopore        % 启动图形界面
+YlabNanopore        % 启动图形界面
 ```
 
 ### 使用流程
@@ -70,7 +76,7 @@ YlanNanopore        % 启动图形界面
 - `<folder>_events.mat`：`event_data.info` / `event_data.events` / `event_data.waveforms`，以 `-v7.3` 保存。
 - PNG 图片：事件波形分页图、检测汇总图、散点与直方图。
 
-最小 CSV 示例见 [`examples/README.md`](examples/README.md)。
+最小 CSV 示例见 [`examples/README.md`](examples/README.md)；ABF 测试文件见 [`test/README.md`](test/README.md)。
 
 ### 许可与致谢
 
@@ -78,13 +84,13 @@ MIT License。代码用于学术参考，使用前请自行确认实验数据、
 
 ## English
 
-`ylab-nanopore-analysis` contains a MATLAB App Designer application (`YlanNanopore`) for nanopore current-signal processing: multi-format import, low-pass filtering, baseline correction, event detection, statistics, and figure/table export.
+`ylab-nanopore-analysis` contains a MATLAB App Designer application (`YlabNanopore`) for nanopore current-signal processing: multi-format import, low-pass filtering, baseline correction, event detection, statistics, and figure/table export.
 
-Requirements: MATLAB R2024b (R2020b+ recommended), Signal Processing Toolbox, and `abfload` from MATLAB File Exchange for ABF files. No experimental data are distributed.
+Requirements: MATLAB R2024b (R2020b+ recommended), Signal Processing Toolbox, and `abfload` from MATLAB File Exchange for ABF files. Four ABF files under `test/` are provided for workflow validation only; do not cite them as research data.
 
 ```matlab
 addpath(genpath('src'))
-YlanNanopore
+YlabNanopore
 ```
 
 See `examples/README.md` for a minimal two-column CSV example. Licensed under MIT.

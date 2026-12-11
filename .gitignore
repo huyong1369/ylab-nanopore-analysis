@@ -23,6 +23,7 @@ results/
 output/
 examples/data/
 *.abf
+!test/*.abf
 *.abf~
 *.csv.bak
 

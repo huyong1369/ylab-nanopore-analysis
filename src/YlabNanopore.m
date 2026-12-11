@@ -1,4 +1,4 @@
-classdef YlanNanopore < matlab.apps.AppBase
+classdef YlabNanopore < matlab.apps.AppBase
 
     % Properties that correspond to app components
     properties (Access = public)
@@ -7551,7 +7551,7 @@ try
     methods (Access = public)
 
         % Construct app
-        function app = YlanNanopore
+        function app = YlabNanopore
 
             % Create UIFigure and components
             createComponents(app)

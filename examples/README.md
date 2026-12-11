@@ -1,6 +1,6 @@
 # 最小示例（CSV）
 
-仓库不附带实验数据。可用下面的两列 CSV 走通导入、预览和导出流程。将其保存为 `examples/demo.csv`，在 App 中选择 `examples` 目录即可扫描到该文件。
+本目录不附带 CSV 数据文件（ABF 示例见 `test/`）。可用下面的两列 CSV 走通导入、预览和导出流程。将其保存为 `examples/demo.csv`，在 App 中选择 `examples` 目录即可扫描到该文件。
 
 ```csv
 Time_s,Current_nA
