@@ -41,7 +41,7 @@ ylab-nanopore-analysis/
 - MATLAB：开发/验证环境为 R2024b；代码使用 `uistyle`、`readmatrix` 等较新接口，建议使用 R2020b 或更高版本。
 - 工具箱：`butter`、`filtfilt` 来自 Signal Processing Toolbox。
 - ABF 读取：需自行安装 MATLAB File Exchange 上的 `abfload`，并将其所在目录加入 MATLAB 路径。CSV/XLS/XLSX 路径不需要该函数。
-- 无第三方数据文件随仓库发布。
+- 除 `test/` 下 4 个 ABF 测试文件外，不随仓库发布任何实验数据。
 
 ### 安装与启动
 
