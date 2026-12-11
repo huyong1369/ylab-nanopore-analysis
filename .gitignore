@@ -1,0 +1,39 @@
+# MATLAB autosave / backups
+*.asv
+*.m~
+*.mat~
+~$*
+*.bak
+
+# Compiled artifacts
+*.mex*
+*.Mex
+codegen/
+slprj/
+*.ilk
+*.pdb
+*.exp
+*.lib
+*.dll
+*.exe
+*.app
+
+# Generated results and large data (never commit raw recordings)
+results/
+output/
+examples/data/
+*.abf
+*.abf~
+*.csv.bak
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp

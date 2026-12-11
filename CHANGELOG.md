@@ -1,0 +1,11 @@
+# Changelog
+
+All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [0.1.0] - 2026-12-11
+
+### Added
+
+- MATLAB App Designer application `YlanNanopore`: multi-format import (ABF/XLS/XLSX/CSV), low-pass filtering, three baseline methods, four detection modes, event waveform visualization, statistics, and Excel/MAT/PNG export.
+- README with installation, usage workflow, data format, and output description.
+- MIT license, contribution guide, MATLAB `.gitignore`, and minimal CSV example.
